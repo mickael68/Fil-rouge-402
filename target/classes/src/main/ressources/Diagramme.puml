@@ -1,0 +1,81 @@
+@startuml
+class Main {
+  + main(String[]): void
+}
+
+abstract class Forme{
+    + {abstract} SurfaceForme(): double
+    + {abstract} PerimetreForme(): double
+    + {abstract} afficher(): void
+}
+
+class Rectangle{
+    - longueur : double
+    - largeur : double
+    + Rectangle(double longueur, double largeur)
+    + getLongueur() : double
+    + getLargeur() : double
+    + setLongueur(double longueur) : void
+    + setLargeur(double largeur) : void
+    + SurfaceForme() : double
+    + PerimetreForme() : double
+    + afficher() : void
+}
+
+class Croix{
+    - longueur : double
+    - largeur : double
+    + Croix(double longueur, double largeur)
+    + getLongueur() : double
+    + getLargeur() : double
+    + setLongueur(double longueur) : void
+    + setLargeur(double largeur) : void
+    + SurfaceForme() : double
+    + PerimetreForme() : double
+    + afficher() : void
+}
+
+class Cercle{
+    - rayon : double
+    + Cercle(double rayon)
+    + getRayon() : double
+    + setRayon(double rayon) : void
+    + SurfaceForme() : double
+    + PerimetreForme() : double
+    + afficher() : void
+}
+
+class Triangle{
+    - a : double
+    - b : double
+    - c : double
+    + Triangle(double a, double b, double c)
+    + getA() : double
+    + getB() : double
+    + getC() : double
+    + setA(double a) : void
+    + setB(double b) : void
+    + setC(double c) : void
+    + SurfaceForme() : double
+    + PerimetreForme() : double
+    + afficher() : void
+}
+
+class Grille {
+    - joueur : String
+    - formes : List<Forme>
+    + Grille(String joueur)
+    + ajouterForme(Forme f) : void
+    + aireTotale() : double
+    + perimetreTotal() : double
+    + afficher() : void
+}
+
+Forme <|-- Cercle
+Forme <|-- Rectangle
+Forme <|-- Triangle
+Forme <|-- Croix
+Grille "1" *-- "0..*" Forme
+Main ..> Grille : «utilise»
+@enduml
+
